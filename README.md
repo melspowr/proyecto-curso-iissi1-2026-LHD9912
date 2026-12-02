@@ -296,7 +296,7 @@ para [razón]
 
 ### 5.1. Diagramas de clases UML
 
-<img width="1071" height="924" alt="WhatsApp Image 2026-12-02 at 17 43 57" src="https://github.com/user-attachments/assets/33801e3e-6714-443a-919e-1a69156b3db3" />
+![Modelo Conceptual](https://github.com/melspowr/proyecto-curso-iissi1-2026-LHD9912/blob/343be97602b5c90d943d4e08c7ddbaf554cfcb5f/Modelo%20Conceputal%20ISSI.jpg?raw=true)
 
 ### 5.2. Escenarios de prueba
 Para comprobar el modelo, se presentan los siguientes escenarios con sus respectivos diagramas de objetos
