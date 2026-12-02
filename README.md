@@ -438,7 +438,59 @@ Continuación de la tabla anterior:
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+Usuarios(id, usuario, correo, contraseña)
+  PK(id)
+  AK(correo)
+
+Lienzos(id, nombre, fechaCreacion, registroCambios)
+  PK(id)
+
+Roles(id, usuarioId, lienzoId, tipoRol)
+  PK(id)
+  FK(usuarioId)/Usuarios
+  FK(lienzoId)/Lienzos
+  AK(usuarioId, lienzoId)
+
+Capas(id, lienzoId, usuarioId, numeroCapa, fechaCreacion)
+  PK(id)
+  FK(lienzoId)/Lienzos
+  FK(usuarioId)/Usuarios
+  AK(lienzoId, numeroCapa)
+
+Comentarios(id, lienzoId, usuarioId, contenido, fechaComentario, valoracion)
+  PK(id)
+  FK(lienzoId)/Lienzos
+  FK(usuarioId)/Usuarios
+
+Chats(id, lienzoId, descripcion, fechaCreacion, numeroIntegrantes)
+  PK(id)
+  FK(lienzoId)/Lienzos
+  AK(lienzoId)
+
+Mensajes(id, chatId, usuarioId, contenido, fechaHora)
+  PK(id)
+  FK(chatId)/Chats
+  FK(usuarioId)/Usuarios
+
+Categorias(id, nombre)
+  PK(id)
+  AK(nombre)
+
+LienzosCategorias(id, lienzoId, categoriaId)
+  PK(id)
+  FK(lienzoId)/Lienzos
+  FK(categoriaId)/Categorias
+  AK(lienzoId, categoriaId)
+
+Carpetas(id, usuarioId, nombre, fechaCreacion, descripcion)
+  PK(id)
+  FK(usuarioId)/Usuarios
+
+LienzosCarpetas(id, lienzoId, carpetaId)
+  PK(id)
+  FK(lienzoId)/Lienzos
+  FK(carpetaId)/Carpetas
+  AK(lienzoId, carpetaId)
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
