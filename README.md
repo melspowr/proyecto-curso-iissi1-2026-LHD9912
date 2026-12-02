@@ -312,7 +312,7 @@ Para comprobar el modelo, se presentan los siguientes escenarios con sus respect
 - r1: Rol (tipoRol: Editor) vinculado a Lienzo y a Usuario
 - c1: Capa (numeroCapa=2, fechaCreacion=05/09/2026)
 
-![image alt](https://github.com/melspowr/proyecto-curso-iissi1-2026-LHD9912/blob/1c7330756cddca62d21f678f27a94063411b4b15/EP1.jpg)
+![image alt](Modelo%20Conceputal%20ISSI.jpg)
 
 ##### ESCENARIO DE PRUEBA EP-02: Propietario categoriza el lienzo
 **Objetivo:** Comprobar que el propietario es capaz de asignar categorías y cambiar el nombre del lienzo, verificando que el sistema lo permite al ser propietario del lienzo
