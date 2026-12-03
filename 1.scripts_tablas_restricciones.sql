@@ -13,7 +13,7 @@ DROP TABLE IF EXISTS Usuarios;
 
 CREATE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    usuario VARCHAR(255) NOT NULL,
+    nombre VARCHAR(255) NOT NULL,
     correo VARCHAR(255) UNIQUE NOT NULL,
     contraseña VARCHAR(255) NOT NULL CHECK (CHAR_LENGTH(contraseña) >= 8)
 );
@@ -21,7 +21,7 @@ CREATE TABLE Usuarios (
 CREATE TABLE Lienzos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
-    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     registroCambios TEXT
 );
 
@@ -43,8 +43,8 @@ CREATE TABLE Capas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     lienzoId INT NOT NULL,
     usuarioId INT NOT NULL,
-    numeroCapa INT NOT NULL,
-    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    contenido TEXT,
+    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (lienzoId, numeroCapa),
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
@@ -59,7 +59,7 @@ CREATE TABLE Comentarios (
     lienzoId INT NOT NULL,
     usuarioId INT,
     contenido TEXT NOT NULL CHECK (CHAR_LENGTH(contenido) > 0),
-    fechaComentario DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaComentario DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     valoracion DECIMAL(3, 1) CHECK (valoracion BETWEEN 0 AND 10),
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
@@ -73,7 +73,7 @@ CREATE TABLE Chats (
     id INT PRIMARY KEY AUTO_INCREMENT,
     lienzoId INT UNIQUE NOT NULL,
     descripcion TEXT,
-    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     numeroIntegrantes INT NOT NULL DEFAULT 0 CHECK (numeroIntegrantes >= 0),
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
@@ -116,7 +116,7 @@ CREATE TABLE Carpetas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     usuarioId INT NOT NULL,
     nombre VARCHAR(255) NOT NULL,
-    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     descripcion TEXT,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE RESTRICT
