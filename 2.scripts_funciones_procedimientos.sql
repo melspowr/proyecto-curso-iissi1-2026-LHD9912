@@ -3,7 +3,6 @@ DELIMITER //
 
 CREATE FUNCTION calcular_valoracion_global(lienzoId INT)
 RETURNS DECIMAL(3, 2)
-DETERMINISTIC
 BEGIN
     DECLARE valoracionG DECIMAL(3, 2);
 
