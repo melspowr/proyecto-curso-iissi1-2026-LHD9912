@@ -13,3 +13,19 @@ BEGIN
 END//
 
 DELIMITER ;
+
+-- Funcion 2: Calcular el número de capas en cada lienzo
+DELIMITER //
+
+CREATE OR REPLACE FUNCTION calcular_num_capas(lienzoId INT)
+RETURNS INT
+BEGIN
+    DECLARE numCapas INT;
+
+	 SELECT COUNT(*) INTO numCapas
+    FROM capas WHERE capas.lienzoId = lienzoId;
+
+    RETURN numCapas;
+END//
+
+DELIMITER ;
