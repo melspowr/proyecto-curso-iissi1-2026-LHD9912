@@ -19,16 +19,16 @@ INSERT INTO Roles (usuarioId, lienzoId, tipoRol) VALUES
 (2, 3, 'editor'),
 (3, 3, 'lector');
 
-INSERT INTO Capas (lienzoId, usuarioId, numeroCapa, fechaCreacion) VALUES
-(1, 2, 1, '2026-09-01'),
-(1, 1, 2, '2026-09-05'),
-(1, 3, 3, '2026-09-07'),
-(2, 2, 1, '2026-11-04'),
-(2, 1, 2, '2026-11-05'),
-(2, 3, 3, '2026-11-06'),
-(3, 1, 1, '2026-11-01'),
-(3, 2, 2, '2026-11-02'),
-(3, 1, 3, '2026-11-03');
+INSERT INTO Capas (lienzoId, usuarioId, fechaCreacion) VALUES
+(1, 2, '2026-09-01'),
+(1, 1, '2026-09-05'),
+(1, 3, '2026-09-07'),
+(2, 2, '2026-11-04'),
+(2, 1, '2026-11-05'),
+(2, 3, '2026-11-06'),
+(3, 1, '2026-11-01'),
+(3, 2, '2026-11-02'),
+(3, 1, '2026-11-03');
 
 INSERT INTO Categorias (nombre) VALUES
 ('ADDA'),
