@@ -21,7 +21,7 @@ CREATE TABLE Usuarios (
 CREATE TABLE Lienzos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
-    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
     registroCambios TEXT
 );
 
@@ -44,8 +44,8 @@ CREATE TABLE Capas (
     lienzoId INT NOT NULL,
     usuarioId INT NOT NULL,
     contenido TEXT,
-    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE (lienzoId, numeroCapa),
+    fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
+    UNIQUE lienzoId,
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
@@ -59,7 +59,7 @@ CREATE TABLE Comentarios (
     lienzoId INT NOT NULL,
     usuarioId INT,
     contenido TEXT NOT NULL CHECK (CHAR_LENGTH(contenido) > 0),
-    fechaComentario DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaComentario DATE NOT NULL DEFAULT CURDATE(),
     valoracion DECIMAL(3, 1) CHECK (valoracion BETWEEN 0 AND 10),
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
@@ -73,7 +73,7 @@ CREATE TABLE Chats (
     id INT PRIMARY KEY AUTO_INCREMENT,
     lienzoId INT UNIQUE NOT NULL,
     descripcion TEXT,
-    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
     numeroIntegrantes INT NOT NULL DEFAULT 0 CHECK (numeroIntegrantes >= 0),
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
@@ -116,7 +116,7 @@ CREATE TABLE Carpetas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     usuarioId INT NOT NULL,
     nombre VARCHAR(255) NOT NULL,
-    fechaCreacion DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
     descripcion TEXT,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE RESTRICT
