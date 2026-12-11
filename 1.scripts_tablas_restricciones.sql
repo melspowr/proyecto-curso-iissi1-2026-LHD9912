@@ -45,7 +45,6 @@ CREATE TABLE Capas (
     usuarioId INT NOT NULL,
     contenido TEXT,
     fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
-    UNIQUE lienzoId,
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
