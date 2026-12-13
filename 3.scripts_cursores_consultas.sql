@@ -13,19 +13,19 @@ FROM lienzos
 LEFT JOIN comentarios ON comentarios.lienzoId = lienzos.id
 GROUP BY lienzos.id, lienzos.nombre;
 
--- Consulta 3: Conseguir el número de integrantes de un chat
+-- Consulta 3: Conseguir los chats cuyo número de integrantes sea mayor o igual a 2.
 
-SELECT chats.id AS chat, COUNT(roles.usuarioId) AS num_integrantes
+SELECT chats.id AS chat, calcular_num_integrantes(chats.lienzoId) AS num_integrantes
 FROM chats
-LEFT JOIN roles ON roles.lienzoId = chats.lienzoId
-GROUP BY chats.id;
+GROUP BY chats.id
+HAVING num_integrantes>=2;
 
--- Consulta 4: Buscar a todos los usuarios que comentaron en un lienzo durante este mes
+-- Consulta 4: Buscar a todos los usuarios que comentaron en un lienzo durante el mes pasado.
 
 SELECT usuarios.nombre AS nombre, COUNT(comentarios.usuarioId)
 FROM usuarios
 JOIN comentarios ON comentarios.usuarioId = usuarios.id
-WHERE comentarios.fechaComentario>=(CURDATE()-INTERVAL 1 MONTH);
+WHERE comentarios.fechaComentario>=(CURDATE()-INTERVAL 1 MONTH)
 GROUP BY usuarios.id;
 
 -- Consulta 5: Conseguir todos los lienzos con una valoración global mayor a 2, con al menos 2 categorías y con 3 capas
@@ -42,10 +42,10 @@ HAVING valoracion>2 AND numero_categorias>=2 AND numero_capas>=3;
 SELECT DISTINCT usuarios.nombre AS nombre, roles.tipoRol AS rol
 FROM usuarios
 JOIN roles ON roles.usuarioId = usuarios.id
-WHERE roles.tipoRol = 'propietario' AND EXISTS(SELECT chats.numeroIntegrantes
+WHERE roles.tipoRol = 'propietario' AND EXISTS(SELECT calcular_num_integrantes(chats.lienzoId)
 	FROM lienzos
 	JOIN chats ON chats.lienzoId = lienzos.id
-	WHERE chats.numeroIntegrantes>2 AND roles.lienzoId = lienzos.id);
+	WHERE calcular_num_integrantes(chats.lienzoId)>2 AND roles.lienzoId = lienzos.id);
 
 -- Consulta 7: Listar todas las carpetas seleccionadas por las que se crearon hace 2 meses y que tengan dos lienzos contenidos cuyos
 -- comentarios también fueron creados hace 2 neses.
@@ -69,21 +69,20 @@ SELECT usuarios.nombre AS nombre, COUNT(comentarios.id) AS num_comentarios
 FROM usuarios
 JOIN comentarios ON comentarios.usuarioId = usuarios.id
 GROUP BY usuarios.id, usuarios.nombre
-HAVING num_comentarios>=1
-ORDER BY num_comentarios;
+ORDER BY num_comentarios DESC;
 
 -- Consulta 9: Calcular cuantos lienzos distintos tiene asignados un usuario según su tipo de rol
 
 SELECT usuarios.nombre AS nombre, roles.tipoRol AS rol, COUNT(roles.lienzoId) AS lienzo
 FROM usuarios
 JOIN roles ON roles.usuarioId = usuarios.id
-GROUP BY usuarios.id,usuarios.nombre;
+GROUP BY usuarios.id,usuarios.nombre, roles.tipoRol;
 
 -- Consulta 10: Listar los lienzos cuyo numero de integrantes del chat sean mayores que la media.
-SELECT lienzos.nombre, chats.numeroIntegrantes AS num_integrantes
+SELECT lienzos.nombre, calcular_num_integrantes(lienzos.id) AS num_integrantes
 FROM lienzos
 JOIN chats ON chats.lienzoId = lienzos.id
-WHERE chats.numeroIntegrantes>
-	(SELECT AVG(c.numeroIntegrantes)
-	FROM chats c);
+WHERE calcular_num_integrantes(lienzos.id)>
+	(SELECT AVG(calcular_num_integrantes(l.id))
+	FROM Lienzos l);
 
