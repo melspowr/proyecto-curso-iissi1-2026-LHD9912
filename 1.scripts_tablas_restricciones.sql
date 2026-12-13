@@ -8,6 +8,7 @@ DROP TABLE IF EXISTS Roles;
 DROP TABLE IF EXISTS Carpetas;
 DROP TABLE IF EXISTS Categorias;
 DROP TABLE IF EXISTS Lienzos;
+DROP TABLE IF EXISTS Licencias;
 DROP TABLE IF EXISTS Usuarios;
 
 
@@ -15,14 +16,30 @@ CREATE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
     correo VARCHAR(255) UNIQUE NOT NULL,
-    contraseña VARCHAR(255) NOT NULL CHECK (CHAR_LENGTH(contraseña) >= 8)
+    contraseña VARCHAR(255) NOT NULL CHECK (CHAR_LENGTH(contraseña) >= 8),
+    fechaBaja DATETIME
+);
+
+CREATE TABLE Licencias (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(255) NOT NULL UNIQUE CHECK (CHAR_LENGTH(nombre)>0)
 );
 
 CREATE TABLE Lienzos (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR(255) NOT NULL,
+    nombre VARCHAR(255) NOT NULL CHECK (CHAR_LENGTH(nombre)>0),
     fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
-    registroCambios TEXT
+    registroCambios TEXT,
+    esPublico BOOLEAN NOT NULL DEFAULT FALSE,
+    fechaEliminacion DATETIME,
+    lienzoOrigenId INT,
+    licenciaId INT NOT NULL,
+    FOREIGN KEY (lienzoOrigenId) REFERENCES Lienzos(id)
+        ON DELETE SET NULL
+		  ON UPDATE RESTRICT,
+    FOREIGN KEY (licenciaId) REFERENCES Licencias(id)
+        ON DELETE RESTRICT 
+		  ON UPDATE CASCADE
 );
 
 CREATE TABLE Roles (
@@ -44,8 +61,9 @@ CREATE TABLE Capas (
     lienzoId INT NOT NULL,
     usuarioId INT NOT NULL,
     contenido TEXT,
-    fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
-    FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
+    fechaCreacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    fechaEliminacion DATETIME NULL,
+	 FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
@@ -59,7 +77,7 @@ CREATE TABLE Comentarios (
     usuarioId INT,
     contenido TEXT NOT NULL CHECK (CHAR_LENGTH(contenido) > 0),
     fechaComentario DATE NOT NULL DEFAULT CURDATE(),
-    valoracion DECIMAL(3, 1) CHECK (valoracion BETWEEN 0 AND 10),
+    valoracion DECIMAL(4, 2) CHECK (valoracion BETWEEN 0 AND 5),
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
@@ -73,7 +91,6 @@ CREATE TABLE Chats (
     lienzoId INT UNIQUE NOT NULL,
     descripcion TEXT,
     fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
-    numeroIntegrantes INT NOT NULL DEFAULT 0 CHECK (numeroIntegrantes >= 0),
     FOREIGN KEY (lienzoId) REFERENCES Lienzos(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
@@ -83,7 +100,7 @@ CREATE TABLE Mensajes (
     id INT PRIMARY KEY AUTO_INCREMENT,
     chatId INT NOT NULL,
     usuarioId INT,
-    contenido VARCHAR(255) NOT NULL,
+    contenido VARCHAR(255) NOT NULL  CHECK (CHAR_LENGTH(contenido)>0),
     fechaHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (chatId) REFERENCES Chats(id)
         ON DELETE CASCADE
@@ -114,11 +131,16 @@ CREATE TABLE LienzosCategorias (
 CREATE TABLE Carpetas (
     id INT PRIMARY KEY AUTO_INCREMENT,
     usuarioId INT NOT NULL,
-    nombre VARCHAR(255) NOT NULL,
+    carpetaPadreId INT,
+	 nombre VARCHAR(255) NOT NULL,
     fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
     descripcion TEXT,
+    esPublico BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+	FOREIGN KEY (carpetaPadreId) REFERENCES Carpetas(id)
+        ON DELETE CASCADE
         ON UPDATE CASCADE
 );
 
