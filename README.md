@@ -211,7 +211,7 @@ Un lienzo no puede tener más de un propietario. El sistema impedirá asignar el
 
 ### 5.1. Diagramas de clases UML
 
-![Modelo Conceptual](docs/Modelo%20Conceputal%20IISSI.jpeg)
+![Modelo Conceptual](docs/Modelo%Conceputal%IISSI.jpg)
 
 ### 5.2. Escenarios de prueba
 Para comprobar el modelo, se presentan los siguientes escenarios con sus respectivos diagramas de objetos
