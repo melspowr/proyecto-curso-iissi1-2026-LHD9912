@@ -420,6 +420,11 @@ LienzosCarpetas(id, lienzoId, carpetaId)
   FK(lienzoId)/Lienzos
   FK(carpetaId)/Carpetas
   AK(lienzoId, carpetaId)
+  
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-No hay jerarquías; TipoRol se implementa como ENUM, con permisos en cascada, como se explicó anteriormente en la introducción al problema.
+En nuestro modelo conceptual no existen jerarquías de herencia, por lo que no ha sido necesario aplicar ninguna estrategia de transformación hacia el modelo relacional (como tabla única o tabla por subclase).
+
+Aunque en el sistema existan distintos tipos de usuario (Propietario, Editor y Lector), no tiene sentido modelarlos como subclases de Usuario porque el rol no es algo fijo de cada persona, sino que depende de cada lienzo concreto. Un mismo usuario puede ser propietario de sus propios apuntes y, al mismo tiempo, editor o lector en otros lienzos. Además todos los usuarios comparten exactamente los mismos atributos (nombre, correo, contraseña, fechaBaja) y solo cambian sus permisos.
+
+Por esto, hemos resuelto los roles mediante una tabla intermedia Roles y el atributo enumerado tipoRol (propietario, editor, lector), asegurando con las claves ajenas (usuarioId, lienzoId) que un usuario solo tenga un rol por lienzo. Los permisos en cascada (donde cada nivel incluye los del anterior) lo gestionará la aplicación, manteniendo el esquema relacional más simple.
