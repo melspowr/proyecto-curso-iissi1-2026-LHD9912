@@ -47,8 +47,8 @@ WHERE roles.tipoRol = 'propietario' AND EXISTS(SELECT calcular_num_integrantes(c
 	JOIN chats ON chats.lienzoId = lienzos.id
 	WHERE calcular_num_integrantes(chats.lienzoId)>2 AND roles.lienzoId = lienzos.id);
 
--- Consulta 7: Listar todas las carpetas seleccionadas por las que se crearon hace 2 meses y que tengan dos lienzos contenidos cuyos
--- comentarios también fueron creados hace 2 neses.
+-- Consulta 7: Listar todas las carpetas seleccionadas por las que se crearon hace 2 meses y que tengan dos o más lienzos contenidos cuyos
+-- comentarios también fueron creados hace 2 meses.
 
 SELECT carpetas.nombre AS carpeta, lienzoscarpetas.lienzoId AS lienzo
 FROM carpetas
