@@ -136,13 +136,13 @@ BEGIN
 			SET MESSAGE_TEXT = 'La valoración debe estar entre 0 y 5';
 	END IF;
 	
-	SET tipo_rol = 'editor';
+	SET tipo_rol = 'lector';
 	
 	IF NOT EXISTS(SELECT roles.tipoRol
 		 FROM roles
 		 WHERE roles.usuarioId = p_usuario_id AND roles.lienzoId = p_lienzo_id AND roles.tipoRol = tipo_rol) THEN
 		 	SIGNAL SQLSTATE '45001'
-		 		SET MESSAGE_TEXT = 'El rol del usuario debe ser editor';
+		 		SET MESSAGE_TEXT = 'El rol del usuario debe ser lector';
 	END IF;
 	
 	IF p_valoracion < 2.5 THEN
