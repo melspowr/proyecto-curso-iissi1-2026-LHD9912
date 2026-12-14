@@ -131,7 +131,7 @@ BEGIN
 	
 	DECLARE tipo_rol VARCHAR(255);
 	
-	IF p_valoracion IS NOT NULL AND p_valoracion NOT BETWEEN 0 AND 5 THEN
+	IF p_valoracion IS NULL OR p_valoracion NOT BETWEEN 0 AND 5 THEN
 		SIGNAL SQLSTATE '45000'
 			SET MESSAGE_TEXT = 'La valoración debe estar entre 0 y 5';
 	END IF;
