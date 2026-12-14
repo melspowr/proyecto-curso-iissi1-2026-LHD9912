@@ -116,7 +116,7 @@ CREATE OR REPLACE TRIGGER tDuenoUnicoInsert
 BEFORE INSERT ON Roles FOR EACH ROW
 BEGIN
 	IF NEW.tipoRol = 'propietario' AND EXISTS (
-		SELECT 1 FROM Roles
+		SELECT tipoRol FROM Roles
 		WHERE lienzoId = NEW.lienzoId AND tipoRol = 'propietario') THEN
 		SIGNAL SQLSTATE '45007'
 		SET MESSAGE_TEXT = 'Un lienzo solo puede tener un propietario';
@@ -131,8 +131,8 @@ CREATE OR REPLACE TRIGGER tDuenoUnicoUpdate
 BEFORE UPDATE ON Roles FOR EACH ROW
 BEGIN
 	IF NEW.tipoRol = 'propietario' AND EXISTS (
-		SELECT 1 FROM Roles
-		WHERE lienzoId = NEW.lienzoId AND tipoRol = 'propietario' AND id <> NEW.id) THEN
+		SELECT tipoRol FROM Roles
+		WHERE lienzoId = NEW.lienzoId AND tipoRol = 'propietario' AND id != NEW.id) THEN
 		SIGNAL SQLSTATE '45007'
 		SET MESSAGE_TEXT = 'Un lienzo solo puede tener un propietario';
 	END IF;
